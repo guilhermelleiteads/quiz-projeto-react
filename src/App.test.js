@@ -4,15 +4,46 @@ import App from './App';
 test('renders the initial menu with course and questionnaires cards', () => {
   render(<App />);
   expect(screen.getByRole('heading', { name: /centro de aprendizagem/i })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /acessar curso/i })).toBeInTheDocument();
+  expect(screen.getAllByRole('button', { name: /acessar curso/i })).toHaveLength(2);
   expect(screen.getByRole('button', { name: /acessar questionários/i })).toBeInTheDocument();
 });
 
 test('opens the ROMI course menu from its card', () => {
   render(<App />);
-  fireEvent.click(screen.getByRole('button', { name: /acessar curso/i }));
+  fireEvent.click(screen.getAllByRole('button', { name: /acessar curso/i })[0]);
 
   expect(screen.getByRole('heading', { name: /curso centro de usinagem romi d800/i })).toBeInTheDocument();
+});
+
+test('opens the GL250 course and lists quizzes 1 to 9', () => {
+  render(<App />);
+  fireEvent.click(screen.getAllByRole('button', { name: /acessar curso/i })[1]);
+
+  expect(screen.getByRole('heading', { name: /curso centro de torneamento romi gl250/i })).toBeInTheDocument();
+  for (let quizNumber = 1; quizNumber <= 9; quizNumber += 1) {
+    const formattedNumber = String(quizNumber).padStart(2, '0');
+    expect(screen.getByRole('heading', { name: new RegExp(`${formattedNumber} -`, 'i') })).toBeInTheDocument();
+  }
+
+  fireEvent.click(screen.getAllByRole('button', { name: /iniciar aula/i })[0]);
+  expect(screen.queryByTitle(/01 - coordenadas no torno cnc/i)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /iniciar quiz/i }));
+  expect(screen.getByText(/no sistema de coordenadas da linha gl/i)).toBeInTheDocument();
+});
+
+test('lists and opens D800 quizzes 4 to 7 and parameters', () => {
+  render(<App />);
+  fireEvent.click(screen.getAllByRole('button', { name: /acessar curso/i })[0]);
+
+  expect(screen.getByRole('heading', { name: /04 - compensação de raio/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /05 - interpolação circular/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /06 - ciclos de furação/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /07 - subprogramas/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /08 - parâmetros e macros b/i })).toBeInTheDocument();
+  fireEvent.click(screen.getAllByRole('button', { name: /iniciar aula/i })[3]);
+
+  expect(screen.getByRole('heading', { name: /04 - compensação de raio/i })).toBeInTheDocument();
+  expect(screen.queryByTitle(/04 - compensação de raio/i)).not.toBeInTheDocument();
 });
 
 test('opens the mechanics questionnaires from its card', () => {

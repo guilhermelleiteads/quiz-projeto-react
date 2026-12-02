@@ -1,14 +1,14 @@
 import React from "react";
 import styles from "../styles";
 
-export default function MenuPage({ quizzes, onSelectQuiz, onBack }) {
+export default function MenuPage({ quizzes, title, onSelectQuiz, onBack }) {
   return (
     <div style={styles.container}>
       <div style={styles.menu}>
         <button style={styles.secondaryButton} onClick={onBack}>
           ⬅ Menu inicial
         </button>
-        <h1>🎓 Curso Centro de Usinagem ROMI D800</h1>
+        <h1>{title}</h1>
         <p>📚 Escolha uma Aula.</p>
 
         {quizzes.map((quiz) => (

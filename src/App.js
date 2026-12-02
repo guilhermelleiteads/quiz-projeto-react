@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import quizzes from "./quizzes";
+import gl250Quizzes from "./gl250Quizzes";
 import MenuPage from "./pages/MenuPage";
 import LessonPage from "./pages/LessonPage";
 import QuizPage from "./pages/QuizPage";
@@ -14,6 +15,7 @@ export default function App() {
   const [finished, setFinished] = useState(false);
   const [screen, setScreen] = useState("home");
   const [selectedQuiz, setSelectedQuiz] = useState(null);
+  const [selectedCourse, setSelectedCourse] = useState(null);
   const quizQuestions = selectedQuiz?.questions || [];
 
   const selectOption = (optionIndex) => {
@@ -56,6 +58,7 @@ export default function App() {
   const returnHome = () => {
     setScreen("home");
     setSelectedQuiz(null);
+    setSelectedCourse(null);
     setStarted(false);
     setCurrentQuestion(0);
     setFinished(false);
@@ -65,7 +68,20 @@ export default function App() {
   if (screen === "home") {
     return (
       <HomePage
-        onOpenCourse={() => setScreen("menu")}
+        onOpenCourse={() => {
+          setSelectedCourse({
+            title: "🎓 Curso Centro de Usinagem ROMI D800",
+            quizzes,
+          });
+          setScreen("menu");
+        }}
+        onOpenGl250Course={() => {
+          setSelectedCourse({
+            title: "🎓 Curso Centro de Torneamento ROMI GL250",
+            quizzes: gl250Quizzes,
+          });
+          setScreen("menu");
+        }}
         onOpenQuestionnaires={() => setScreen("questionnaires")}
       />
     );
@@ -78,7 +94,8 @@ export default function App() {
   if (screen === "menu") {
     return (
       <MenuPage
-        quizzes={quizzes}
+        quizzes={selectedCourse.quizzes}
+        title={selectedCourse.title}
         onBack={returnHome}
         onSelectQuiz={(quiz) => {
           setSelectedQuiz(quiz);
