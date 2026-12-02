@@ -15,6 +15,7 @@ const gl250Quizzes = [
     description:
       "📖 Conteúdo: <br><br>• Coordenadas X e Z <br>• Programação diametral <br>• Zero peça e coordenadas absolutas <br><br>• 📝 Atividade: 8 questões",
     questions: gl250Quiz1,
+    src: "https://www.youtube.com/embed/lsI5Hw7F464",
   },
   {
     id: 2,
@@ -43,6 +44,7 @@ const gl250Quizzes = [
     description:
       "📖 Conteúdo: <br><br>• Desbaste longitudinal interno e externo <br>• Parâmetros U, W, R, P e Q <br>• Acabamento com ciclo G70 <br><br>• 📝 Atividade: 10 questões",
     questions: gl250Quiz5,
+    src: "https://www.youtube.com/embed/pojmFtgzbxc",
   },
   {
     id: 6,
@@ -57,6 +59,7 @@ const gl250Quizzes = [
     description:
       "📖 Conteúdo: <br><br>• Usinagem de canais <br>• Incrementos nos eixos X e Z <br>• Parâmetros P, Q, R e F <br><br>• 📝 Atividade: 10 questões",
     questions: gl250Quiz7,
+    src: "https://www.youtube.com/embed/mBrH3dEwHus",
   },
   {
     id: 8,
@@ -64,6 +67,7 @@ const gl250Quizzes = [
     description:
       "📖 Conteúdo: <br><br>• Roscas métricas e NPT <br>• Parâmetros de corte e profundidade <br>• Cálculos de passo e conicidade <br><br>• 📝 Atividade: 10 questões",
     questions: gl250Quiz8,
+    src: "https://www.youtube.com/embed/swPj0nPwB_Y",
   },
   {
     id: 9,
@@ -71,6 +75,7 @@ const gl250Quizzes = [
     description:
       "📖 Conteúdo: <br><br>• Ferramentas motorizadas <br>• Orientação e posicionamento do eixo C <br>• Operações de usinagem na face da peça <br><br>• 📝 Atividade: 10 questões",
     questions: gl250Quiz9,
+    src: "https://www.youtube.com/embed/dc0oWSiHGMw",
   },
 ];
 

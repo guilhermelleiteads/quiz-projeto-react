@@ -34,24 +34,28 @@ const quizzes = [
   title: "🛠️ 04 - Compensação de Raio da Ferramenta - Fanuc",
   description: "📖 Conteúdo: <br><br>• Compensação de raio <br>• Funções G40, G41 e G42 <br>• Ativação e cancelamento da compensação <br><br>• 📝 Atividade: 10 questões",
   questions: quiz4,
+  src: "https://www.youtube.com/embed/X4UnAkrzpvg",
 },
 {
   id: 5,
   title: "🔄 05 - Interpolação Circular - Fanuc",
   description: "📖 Conteúdo: <br><br>• Movimentos circulares G2 e G3 <br>• Parâmetros I, J e R <br>• Arcos e avanço de usinagem <br><br>• 📝 Atividade: 10 questões",
   questions: quiz5,
+  src: "https://www.youtube.com/embed/wRrsMv1Jefg",
 },
 {
   id: 6,
   title: "🕳️ 06 - Ciclos de Furação e Rosqueamento - Fanuc",
   description: "📖 Conteúdo: <br><br>• Ciclos G81 e G84 <br>• Cancelamento com G80 <br>• Parâmetros de avanço e retorno <br><br>• 📝 Atividade: 10 questões",
   questions: quiz6,
+  src: "https://www.youtube.com/embed/6fTxgX7p1Fs",
 },
 {
   id: 7,
   title: "🔁 07 - Subprogramas - Fanuc",
   description: "📖 Conteúdo: <br><br>• Chamadas M98 e retornos M99 <br>• Repetições de subprogramas <br>• Coordenadas incrementais e compensação de raio <br><br>• 📝 Atividade: 7 questões",
   questions: quiz7,
+  src: "https://www.youtube.com/embed/KfcfpxVfnVU",
 },
 {
   id: 8,
