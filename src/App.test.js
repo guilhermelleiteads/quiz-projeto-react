@@ -7,6 +7,10 @@ test('renders the initial menu with course and questionnaires cards', () => {
   expect(screen.getByRole('heading', { name: /centro de aprendizagem/i })).toBeInTheDocument();
   expect(screen.getAllByRole('button', { name: /acessar curso/i })).toHaveLength(2);
   expect(screen.getByRole('button', { name: /acessar introdução/i })).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: /evolução da mecânica/i })).toHaveAttribute(
+    'src',
+    '/images/courses/universo-mecanica.jpg'
+  );
 });
 
 test('opens the ROMI course menu from its card', () => {
