@@ -47,6 +47,7 @@ export default function ResultsPage({
               <p>
                 <strong>Resposta correta:</strong> {question.options[question.answer]}
               </p>
+              {question.explanation && <p>{question.explanation}</p>}
             </div>
           );
         })}

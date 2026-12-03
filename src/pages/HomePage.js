@@ -36,13 +36,13 @@ export default function HomePage({
           </section>
 
           <section style={styles.quizCard}>
-            <h2>⚙️ Questionários - Universo da Mecânica</h2>
+            <h2>⚙️ Introdução - Universo da Mecânica</h2>
             <p>Exercícios interativos sobre cinco módulos de mecânica.</p>
             <button
               style={styles.primaryButton}
               onClick={onOpenQuestionnaires}
             >
-              Acessar questionários
+              Acessar introdução
             </button>
           </section>
         </div>

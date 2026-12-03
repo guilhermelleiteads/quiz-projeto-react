@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import quizzes from "./quizzes";
-import gl250Quizzes from "./gl250Quizzes";
+import quizzes from "./content/d800";
+import gl250Quizzes from "./content/gl250";
+import universeQuizzes from "./content/universo-mecanica";
 import MenuPage from "./pages/MenuPage";
 import LessonPage from "./pages/LessonPage";
 import QuizPage from "./pages/QuizPage";
 import ResultsPage from "./pages/ResultsPage";
 import HomePage from "./pages/HomePage";
-import QuestionariosPage from "./pages/QuestionariosPage";
 
 export default function App() {
   const [started, setStarted] = useState(false);
@@ -82,13 +82,15 @@ export default function App() {
           });
           setScreen("menu");
         }}
-        onOpenQuestionnaires={() => setScreen("questionnaires")}
+        onOpenQuestionnaires={() => {
+          setSelectedCourse({
+            title: "⚙️ Introdução - Universo da Mecânica",
+            quizzes: universeQuizzes,
+          });
+          setScreen("menu");
+        }}
       />
     );
-  }
-
-  if (screen === "questionnaires") {
-    return <QuestionariosPage onBack={returnHome} />;
   }
 
   if (screen === "menu") {

@@ -21,7 +21,7 @@ export default function QuestionariosPage({ onBack }) {
         </button>
       </div>
       <iframe
-        title="Questionários - Universo da Mecânica"
+        title="Introdução - Universo da Mecânica"
         src={`${process.env.PUBLIC_URL}/questionarios-universo-mecanica.html`}
         style={{
           display: "block",
